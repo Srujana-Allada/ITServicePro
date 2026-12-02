@@ -1,0 +1,1347 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta
+      name="description"
+      content="ITServicePro IT services portal dashboard"
+    >
+    <title>ITServicePro | Dashboard</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🛠️</text></svg>">
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="Main sidebar">
+        <a class="brand" href="#module-dashboard" aria-label="ITServicePro home">
+          <span class="brand-mark" aria-hidden="true">IT</span>
+          <span class="brand-name">ITServicePro</span>
+        </a>
+
+        <nav class="primary-navigation" id="primary-navigation" aria-label="Main navigation">
+          <ul class="navigation-list">
+            <li>
+              <a href="#module-dashboard" data-module-nav="dashboard" aria-controls="module-dashboard" aria-current="page">
+                Dashboard
+              </a>
+            </li>
+            <li>
+              <a href="#module-services" data-module-nav="services" aria-controls="module-services">
+                Service Catalog
+              </a>
+            </li>
+            <li>
+              <a href="#module-tickets" data-module-nav="tickets" aria-controls="module-tickets">
+                Ticket Management
+              </a>
+            </li>
+            <li>
+              <a href="#module-requests" data-module-nav="requests" aria-controls="module-requests">
+                Service Requests
+              </a>
+            </li>
+            <li>
+              <a href="#module-assets" data-module-nav="assets" aria-controls="module-assets">
+                Asset Management
+              </a>
+            </li>
+            <li>
+              <a href="#module-clients" data-module-nav="clients" aria-controls="module-clients">
+                Client Management
+              </a>
+            </li>
+            <li>
+              <a href="#module-knowledge" data-module-nav="knowledge" aria-controls="module-knowledge">
+                Knowledge Base
+              </a>
+            </li>
+            <li>
+              <a href="#module-reports" data-module-nav="reports" aria-controls="module-reports">
+                Reports &amp; Analytics
+              </a>
+            </li>
+            <li>
+              <a href="#module-account" data-module-nav="account" aria-controls="module-account">
+                Account
+              </a>
+            </li>
+          </ul>
+        </nav>
+      </aside>
+
+      <div class="app-content">
+        <header class="top-bar">
+          <button
+            class="mobile-navigation-toggle"
+            id="mobile-navigation-toggle"
+            type="button"
+            aria-controls="primary-navigation"
+            aria-expanded="false"
+            aria-label="Open navigation menu"
+          >
+            Menu
+          </button>
+
+          <h1 class="page-title" id="page-title">Dashboard</h1>
+
+          <form class="global-search" id="global-search-form" role="search">
+            <label class="visually-hidden" for="global-search-input">Search ITServicePro</label>
+            <input
+              id="global-search-input"
+              name="search"
+              type="search"
+              placeholder="Search..."
+              autocomplete="off"
+            >
+          </form>
+
+          <div class="top-bar-actions">
+            <div class="notification-area" aria-label="Notifications">
+              <button
+                class="notification-button"
+                id="notification-button"
+                type="button"
+                aria-label="View notifications"
+                aria-controls="notification-panel"
+                aria-expanded="false"
+              >
+                Notifications
+              </button>
+              <span class="notification-count" id="notification-count" aria-label="0 unread notifications">0</span>
+              <section
+                class="notification-panel"
+                id="notification-panel"
+                aria-labelledby="notification-panel-heading"
+                hidden
+              >
+                <div class="notification-panel-heading">
+                  <div>
+                    <h2 id="notification-panel-heading">Demo notifications</h2>
+                    <p>In-app demo only. No emails are sent.</p>
+                  </div>
+                  <button class="secondary-button" id="mark-all-notifications-read" type="button">
+                    Mark all read
+                  </button>
+                </div>
+                <p class="notification-storage-notice" id="notification-storage-notice" role="status" hidden></p>
+                <ol class="notification-list" id="notification-list"></ol>
+              </section>
+            </div>
+
+            <button
+              class="theme-toggle"
+              id="theme-toggle"
+              type="button"
+              aria-pressed="false"
+              aria-label="Enable dark mode"
+            >
+              Dark mode
+            </button>
+
+            <div class="user-menu">
+              <button
+                class="user-profile"
+                id="user-profile"
+                type="button"
+                aria-label="Open profile menu"
+                aria-expanded="false"
+                aria-controls="user-menu-panel"
+              >
+                <span class="user-avatar" id="user-avatar" aria-hidden="true">A</span>
+                <span class="user-profile-name" id="user-profile-name">Demo Admin</span>
+                <span class="user-profile-chevron" aria-hidden="true">▾</span>
+              </button>
+              <div class="user-menu-panel" id="user-menu-panel" aria-label="Profile actions" hidden>
+                <div class="user-menu-header">
+                  <span class="user-avatar user-avatar--lg" id="user-menu-avatar" aria-hidden="true">A</span>
+                  <div class="user-menu-info">
+                    <p class="user-menu-identity" id="user-menu-identity">Demo Admin</p>
+                    <span class="user-menu-role" id="user-menu-role">Admin (Full Access)</span>
+                  </div>
+                </div>
+
+                <div class="user-menu-divider" role="separator"></div>
+
+                <div class="user-menu-role-section">
+                  <label for="quick-role-select" class="user-menu-role-label">Switch Demo Role</label>
+                  <select id="quick-role-select" class="quick-role-select" aria-label="Switch demo role">
+                    <option value="Admin">Admin (Full Access)</option>
+                    <option value="Technician">Technician</option>
+                    <option value="Client">Client</option>
+                    <option value="Guest">Guest</option>
+                    <option value="Public">Public (Read-only)</option>
+                  </select>
+                </div>
+
+                <div class="user-menu-divider" role="separator"></div>
+
+                <div class="user-menu-actions">
+                  <button class="user-menu-action-btn user-menu-action-btn--logout" id="logout-button" type="button">
+                    Log out
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <p class="theme-feedback" id="theme-feedback" role="status" aria-live="polite" hidden></p>
+        </header>
+
+        <main class="main-content" id="main-content">
+          <p class="role-access-feedback" id="role-access-feedback" role="status" aria-live="polite" hidden></p>
+
+          <section
+            class="module-section dashboard-section"
+            id="module-dashboard"
+            data-module-section="dashboard"
+            aria-labelledby="dashboard-heading"
+          >
+            <div class="dashboard-heading-row">
+              <div>
+                <h2 id="dashboard-heading">Welcome to ITServicePro</h2>
+                <p id="dashboard-overview">
+                  Here is a quick overview of support tickets and service activity.
+                </p>
+              </div>
+              <button
+                class="button"
+                id="create-ticket-button"
+                type="button"
+                data-action="create-ticket"
+                aria-controls="module-tickets"
+              >
+                Create Ticket
+              </button>
+            </div>
+
+            <p class="role-module-notice" id="dashboard-role-notice" role="status" hidden></p>
+            <section class="dashboard-statistics" aria-label="Ticket statistics" aria-live="polite">
+              <article class="stat-card stat-card--total">
+                <h3>Total Tickets</h3>
+                <p class="stat-value" id="stat-total-tickets">0</p>
+              </article>
+              <article class="stat-card stat-card--open">
+                <h3>Open Tickets</h3>
+                <p class="stat-value" id="stat-open-tickets">0</p>
+              </article>
+              <article class="stat-card stat-card--progress">
+                <h3>In Progress</h3>
+                <p class="stat-value" id="stat-in-progress-tickets">0</p>
+              </article>
+              <article class="stat-card stat-card--resolved">
+                <h3>Resolved</h3>
+                <p class="stat-value" id="stat-resolved-tickets">0</p>
+              </article>
+              <article class="stat-card stat-card--requests">
+                <h3>Pending Requests</h3>
+                <p class="stat-value" id="stat-pending-requests">0</p>
+              </article>
+              <article class="stat-card stat-card--assets">
+                <h3>Managed Assets</h3>
+                <p class="stat-value" id="stat-managed-assets">0</p>
+              </article>
+            </section>
+
+            <section class="dashboard-priority-section" aria-labelledby="dashboard-priority-heading">
+              <h3 id="dashboard-priority-heading">Ticket Priority Distribution</h3>
+              <div class="dashboard-priority-grid" id="dashboard-priority-grid">
+                <div class="priority-pill priority-pill--critical">
+                  <span class="priority-pill-label">Critical</span>
+                  <strong class="priority-pill-count" id="dash-priority-critical">0</strong>
+                </div>
+                <div class="priority-pill priority-pill--high">
+                  <span class="priority-pill-label">High</span>
+                  <strong class="priority-pill-count" id="dash-priority-high">0</strong>
+                </div>
+                <div class="priority-pill priority-pill--medium">
+                  <span class="priority-pill-label">Medium</span>
+                  <strong class="priority-pill-count" id="dash-priority-medium">0</strong>
+                </div>
+                <div class="priority-pill priority-pill--low">
+                  <span class="priority-pill-label">Low</span>
+                  <strong class="priority-pill-count" id="dash-priority-low">0</strong>
+                </div>
+              </div>
+            </section>
+
+            <div class="dashboard-panels">
+              <section class="dashboard-panel dashboard-panel--wide" aria-labelledby="recent-tickets-heading">
+                <div class="dashboard-panel-heading">
+                  <div>
+                    <h3 id="recent-tickets-heading">Recent Tickets</h3>
+                    <p>Latest support tickets in the demo workspace.</p>
+                  </div>
+                </div>
+                <div class="table-responsive">
+                  <table class="dashboard-table">
+                    <caption class="visually-hidden">Recent support tickets</caption>
+                    <thead>
+                      <tr>
+                        <th scope="col">Ticket ID</th>
+                        <th scope="col">Title</th>
+                        <th scope="col">Priority</th>
+                        <th scope="col">Status</th>
+                        <th scope="col">Assigned Technician</th>
+                        <th scope="col">Created</th>
+                      </tr>
+                    </thead>
+                    <tbody id="recent-tickets-body"></tbody>
+                  </table>
+                </div>
+              </section>
+
+              <section class="dashboard-panel" aria-labelledby="service-overview-heading">
+                <div class="dashboard-panel-heading">
+                  <div>
+                    <h3 id="service-overview-heading">Service Overview</h3>
+                    <p>Fictional demo services grouped by category.</p>
+                  </div>
+                </div>
+                <div class="service-category-list" id="service-overview-list"></div>
+              </section>
+
+              <section class="dashboard-panel" aria-labelledby="recent-activity-heading">
+                <div class="dashboard-panel-heading">
+                  <div>
+                    <h3 id="recent-activity-heading">Recent Activity</h3>
+                    <p>Example updates from the demo portal.</p>
+                  </div>
+                </div>
+                <ol class="activity-list" id="recent-activity-list"></ol>
+              </section>
+            </div>
+
+            <section class="demo-data-reset-panel" aria-labelledby="reset-data-heading">
+              <h3 id="reset-data-heading">Demo Data Management</h3>
+              <p>Restore the application to its clean initial state. This erases custom tickets, requests, clients, and assets stored in this browser session.</p>
+              <button class="secondary-button button--danger" id="reset-demo-data-button" type="button">Restore Default Demo Data</button>
+              <p class="reset-data-feedback" id="reset-data-feedback" role="status" aria-live="polite" hidden></p>
+            </section>
+          </section>
+
+          <section
+            class="module-section"
+            id="module-services"
+            data-module-section="services"
+            aria-labelledby="services-heading"
+            hidden
+          >
+            <div class="service-module-heading">
+              <div>
+                <h2 id="services-heading">Service Catalog</h2>
+                <p>Explore fictional IT services, demo pricing, and response targets.</p>
+              </div>
+            </div>
+
+            <form class="service-filters" id="service-filters" role="search">
+              <div>
+                <label for="service-search">Search services</label>
+                <input
+                  id="service-search"
+                  name="query"
+                  type="search"
+                  placeholder="Search by service, category, or description"
+                  autocomplete="off"
+                >
+              </div>
+              <div>
+                <label for="service-category-filter">Filter by category</label>
+                <select id="service-category-filter" name="category">
+                  <option value="">All categories</option>
+                  <option value="Desktop Support">Desktop Support</option>
+                  <option value="Network Services">Network Services</option>
+                  <option value="Cloud Services">Cloud Services</option>
+                  <option value="Cybersecurity">Cybersecurity</option>
+                  <option value="Mobile Device Management">Mobile Device Management</option>
+                  <option value="Data Backup &amp; Recovery">Data Backup &amp; Recovery</option>
+                </select>
+              </div>
+            </form>
+
+            <p class="service-results-summary" id="service-results-summary" aria-live="polite"></p>
+            <p class="service-feedback" id="service-feedback" role="status" aria-live="polite" hidden></p>
+            <div class="service-catalog-grid" id="service-catalog-grid"></div>
+
+            <dialog class="modal service-dialog" id="service-details-dialog" aria-labelledby="service-details-heading">
+              <div>
+                <div class="dialog-heading">
+                  <div>
+                    <h3 id="service-details-heading">Service details</h3>
+                    <p id="service-details-category"></p>
+                  </div>
+                  <button class="icon-button" id="service-details-close" type="button" aria-label="Close service details">
+                    Close
+                  </button>
+                </div>
+                <div class="service-details-content" id="service-details-content"></div>
+                <div class="dialog-actions">
+                  <button class="secondary-button" id="service-details-request" type="button">
+                    Request Service
+                  </button>
+                </div>
+              </div>
+            </dialog>
+          </section>
+
+          <section
+            class="module-section"
+            id="module-tickets"
+            data-module-section="tickets"
+            aria-labelledby="tickets-heading"
+            hidden
+          >
+            <div class="ticket-module-heading">
+              <div>
+                <h2 id="tickets-heading">Ticket Management</h2>
+                <p>Create, search, update, and manage IT support tickets.</p>
+              </div>
+              <button class="button" id="new-ticket-button" type="button">Create Ticket</button>
+            </div>
+
+            <p class="role-module-notice" id="ticket-role-notice" role="status" hidden></p>
+            <p class="ticket-feedback" id="ticket-feedback" role="status" aria-live="polite" hidden></p>
+
+            <details class="sla-settings" id="sla-settings">
+              <summary>Configurable sample first-response targets</summary>
+              <p class="sla-settings-note">
+                Demo estimates only, not service commitments. New tickets simulate a first response when created outside
+                Open or first moved out of Open. Older tickets have only a saved creation date; no business-hour calendar
+                or external SLA is measured.
+              </p>
+              <p class="sla-settings-feedback" id="sla-settings-feedback" role="status" aria-live="polite" hidden></p>
+              <form class="sla-settings-form" id="sla-settings-form">
+                <div class="sla-target-grid">
+                  <div class="form-field">
+                    <label for="sla-target-critical">Critical target (hours)</label>
+                    <input id="sla-target-critical" name="Critical" type="number" min="0.25" max="720" step="0.25" required>
+                  </div>
+                  <div class="form-field">
+                    <label for="sla-target-high">High target (hours)</label>
+                    <input id="sla-target-high" name="High" type="number" min="0.25" max="720" step="0.25" required>
+                  </div>
+                  <div class="form-field">
+                    <label for="sla-target-medium">Medium target (hours)</label>
+                    <input id="sla-target-medium" name="Medium" type="number" min="0.25" max="720" step="0.25" required>
+                  </div>
+                  <div class="form-field">
+                    <label for="sla-target-low">Low target (hours)</label>
+                    <input id="sla-target-low" name="Low" type="number" min="0.25" max="720" step="0.25" required>
+                  </div>
+                  <div class="form-field">
+                    <label for="sla-target-informational">Informational target (hours)</label>
+                    <input id="sla-target-informational" name="Informational" type="number" min="0.25" max="720" step="0.25" required>
+                  </div>
+                </div>
+                <div class="sla-settings-actions">
+                  <button class="button" type="submit">Save sample targets</button>
+                  <button class="secondary-button" id="sla-target-reset" type="button">Restore sample defaults</button>
+                </div>
+              </form>
+              <p class="sla-settings-role-note" id="sla-settings-role-note" hidden>
+                Sample targets are read-only for this demo role.
+              </p>
+            </details>
+
+            <form class="ticket-filters" id="ticket-filters" role="search">
+              <div class="ticket-filter-search">
+                <label for="ticket-search">Search tickets</label>
+                <input
+                  id="ticket-search"
+                  name="query"
+                  type="search"
+                  placeholder="Search by ticket ID or title"
+                  autocomplete="off"
+                >
+              </div>
+              <div>
+                <label for="ticket-status-filter">Filter by status</label>
+                <select id="ticket-status-filter" name="status">
+                  <option value="">All statuses</option>
+                  <option value="Open">Open</option>
+                  <option value="In Progress">In Progress</option>
+                  <option value="On Hold">On Hold</option>
+                  <option value="Resolved">Resolved</option>
+                  <option value="Closed">Closed</option>
+                </select>
+              </div>
+              <div>
+                <label for="ticket-priority-filter">Filter by priority</label>
+                <select id="ticket-priority-filter" name="priority">
+                  <option value="">All priorities</option>
+                  <option value="Critical">Critical</option>
+                  <option value="High">High</option>
+                  <option value="Medium">Medium</option>
+                  <option value="Low">Low</option>
+                  <option value="Informational">Informational</option>
+                </select>
+              </div>
+            </form>
+
+            <p class="ticket-results-summary" id="ticket-results-summary" aria-live="polite"></p>
+
+            <div class="table-responsive">
+              <table class="ticket-table">
+                <caption class="visually-hidden">IT support tickets</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Ticket ID</th>
+                    <th scope="col">Title</th>
+                    <th scope="col">Category</th>
+                    <th scope="col">Client</th>
+                    <th scope="col">Priority</th>
+                    <th scope="col">Status</th>
+                    <th scope="col">Assigned Technician</th>
+                    <th scope="col">Created</th>
+                    <th scope="col">Sample response SLA</th>
+                    <th scope="col"><span class="visually-hidden">Ticket actions</span></th>
+                  </tr>
+                </thead>
+                <tbody id="ticket-table-body"></tbody>
+              </table>
+            </div>
+
+            <dialog class="modal ticket-dialog" id="ticket-form-dialog" aria-labelledby="ticket-form-heading">
+              <form class="ticket-form" id="ticket-form" novalidate>
+                <div class="dialog-heading">
+                  <div>
+                    <h3 id="ticket-form-heading">Create Ticket</h3>
+                    <p>Enter the issue details and choose who needs support.</p>
+                  </div>
+                  <button class="icon-button" id="ticket-form-close" type="button" aria-label="Close ticket form">
+                    Close
+                  </button>
+                </div>
+
+                <div class="form-error-message" id="ticket-form-error" role="alert" hidden></div>
+                <input id="ticket-record-id" name="id" type="hidden">
+
+                <div class="ticket-form-grid">
+                  <div class="form-field form-field--wide">
+                    <label for="ticket-title">Title</label>
+                    <input id="ticket-title" name="title" type="text" maxlength="120" required>
+                  </div>
+                  <div class="form-field form-field--wide">
+                    <label for="ticket-description">Description</label>
+                    <textarea id="ticket-description" name="description" rows="4" maxlength="1200" required></textarea>
+                  </div>
+                  <div class="form-field">
+                    <label for="ticket-category">Category</label>
+                    <select id="ticket-category" name="category" required>
+                      <option value="">Select a category</option>
+                      <option value="Desktop Support">Desktop Support</option>
+                      <option value="Network Services">Network Services</option>
+                      <option value="Cloud Services">Cloud Services</option>
+                      <option value="Cybersecurity">Cybersecurity</option>
+                      <option value="Mobile Device Management">Mobile Device Management</option>
+                      <option value="Data Backup &amp; Recovery">Data Backup &amp; Recovery</option>
+                      <option value="Other / Unclassified">Other / Unclassified</option>
+                    </select>
+                  </div>
+                  <div class="form-field">
+                    <label for="ticket-client">Client</label>
+                    <select id="ticket-client" name="clientId" required>
+                      <option value="">Select a client</option>
+                    </select>
+                  </div>
+                  <div class="form-field">
+                    <label for="ticket-priority">Priority</label>
+                    <select id="ticket-priority" name="priority" required>
+                      <option value="Critical">Critical</option>
+                      <option value="High">High</option>
+                      <option value="Medium" selected>Medium</option>
+                      <option value="Low">Low</option>
+                      <option value="Informational">Informational</option>
+                    </select>
+                  </div>
+                  <div class="form-field">
+                    <label for="ticket-status">Status</label>
+                    <select id="ticket-status" name="status" required>
+                      <option value="Open">Open</option>
+                      <option value="In Progress">In Progress</option>
+                      <option value="On Hold">On Hold</option>
+                      <option value="Resolved">Resolved</option>
+                      <option value="Closed">Closed</option>
+                    </select>
+                  </div>
+                  <div class="form-field">
+                    <label for="ticket-technician">Assigned technician</label>
+                    <select id="ticket-technician" name="assignedTechnician">
+                      <option value="">Unassigned</option>
+                    </select>
+                  </div>
+                </div>
+
+                <p class="form-helper-text" id="ticket-resolution-note">
+                  A resolution date is added automatically when status is Resolved.
+                </p>
+                <div class="dialog-actions">
+                  <button class="secondary-button" id="ticket-form-cancel" type="button">Cancel</button>
+                  <button class="button" id="ticket-form-submit" type="submit">Create Ticket</button>
+                </div>
+              </form>
+            </dialog>
+
+            <dialog class="modal ticket-dialog" id="ticket-details-dialog" aria-labelledby="ticket-details-heading">
+              <div>
+                <div class="dialog-heading">
+                  <div>
+                    <h3 id="ticket-details-heading">Ticket details</h3>
+                    <p id="ticket-details-id"></p>
+                  </div>
+                  <button class="icon-button" id="ticket-details-close" type="button" aria-label="Close ticket details">
+                    Close
+                  </button>
+                </div>
+                <dl class="ticket-details-list" id="ticket-details-list"></dl>
+                <div class="dialog-actions">
+                  <button class="secondary-button" id="ticket-details-edit" type="button">Edit Ticket</button>
+                </div>
+              </div>
+            </dialog>
+          </section>
+
+          <section
+            class="module-section"
+            id="module-requests"
+            data-module-section="requests"
+            aria-labelledby="requests-heading"
+            hidden
+          >
+            <div class="service-module-heading">
+              <div>
+                <h2 id="requests-heading">Service Requests</h2>
+                <p>Choose a service, tell us what you need, and submit a demo request.</p>
+              </div>
+            </div>
+
+            <p class="role-module-notice" id="request-role-notice" role="status" hidden></p>
+            <p class="request-feedback" id="service-request-feedback" role="status" aria-live="polite" hidden></p>
+            <div class="form-error-message" id="service-request-error" role="alert" hidden></div>
+            <p class="request-storage-notice" id="service-request-storage-notice" role="status" aria-live="polite" hidden></p>
+            <form class="service-request-form" id="service-request-form" novalidate>
+              <div class="service-request-form-grid">
+                <div class="form-field">
+                  <label for="service-request-service">Service</label>
+                  <select id="service-request-service" name="serviceId" required>
+                    <option value="">Select a service</option>
+                  </select>
+                </div>
+                <div class="form-field">
+                  <label for="service-request-client">Client</label>
+                  <select id="service-request-client" name="clientId" required>
+                    <option value="">Select a client</option>
+                  </select>
+                </div>
+                <div class="form-field">
+                  <label for="service-request-priority">Priority</label>
+                  <select id="service-request-priority" name="priority" required>
+                    <option value="Low">Low</option>
+                    <option value="Medium" selected>Medium</option>
+                    <option value="High">High</option>
+                    <option value="Critical">Critical</option>
+                  </select>
+                </div>
+                <div class="form-field">
+                  <label for="service-request-needed-by">Needed by (optional)</label>
+                  <input id="service-request-needed-by" name="neededBy" type="date">
+                </div>
+                <div class="form-field form-field--wide">
+                  <label for="service-request-description">Request details</label>
+                  <textarea
+                    id="service-request-description"
+                    name="description"
+                    rows="4"
+                    maxlength="1000"
+                    required
+                  ></textarea>
+                </div>
+              </div>
+              <div class="dialog-actions">
+                <button class="button" type="submit">Submit Service Request</button>
+              </div>
+            </form>
+
+            <section class="submitted-requests-panel" aria-labelledby="submitted-requests-heading">
+              <div class="request-list-heading">
+                <div>
+                  <h3 id="submitted-requests-heading">Submitted Requests</h3>
+                  <p>Search requests or filter them by their current status.</p>
+                </div>
+              </div>
+
+              <form class="request-filters" id="service-request-filters" role="search">
+                <div>
+                  <label for="service-request-search">Search requests</label>
+                  <input
+                    id="service-request-search"
+                    name="query"
+                    type="search"
+                    placeholder="Search by request ID, client, service, or details"
+                    autocomplete="off"
+                  >
+                </div>
+                <div>
+                  <label for="service-request-status-filter">Filter by status</label>
+                  <select id="service-request-status-filter" name="status">
+                    <option value="">All statuses</option>
+                    <option value="Submitted">Submitted</option>
+                    <option value="In Review">In Review</option>
+                    <option value="Approved">Approved</option>
+                    <option value="In Progress">In Progress</option>
+                    <option value="Fulfilled">Fulfilled</option>
+                    <option value="Rejected">Rejected</option>
+                  </select>
+                </div>
+              </form>
+
+              <p class="request-results-summary" id="service-request-results-summary" aria-live="polite"></p>
+              <div class="table-responsive">
+                <table class="service-request-table">
+                  <caption class="visually-hidden">Submitted service requests</caption>
+                  <thead>
+                    <tr>
+                      <th scope="col">Request ID</th>
+                      <th scope="col">Client</th>
+                      <th scope="col">Selected Service</th>
+                      <th scope="col">Request Date</th>
+                      <th scope="col">Details</th>
+                      <th scope="col">Status</th>
+                      <th scope="col"><span class="visually-hidden">Request actions</span></th>
+                    </tr>
+                  </thead>
+                  <tbody id="service-request-table-body"></tbody>
+                </table>
+              </div>
+            </section>
+
+            <dialog
+              class="modal service-request-dialog"
+              id="service-request-details-dialog"
+              aria-labelledby="service-request-details-heading"
+            >
+              <div>
+                <div class="dialog-heading">
+                  <div>
+                    <h3 id="service-request-details-heading">Service Request Details</h3>
+                    <p id="service-request-details-id"></p>
+                  </div>
+                  <button
+                    class="icon-button"
+                    id="service-request-details-close"
+                    type="button"
+                    aria-label="Close service request details"
+                  >
+                    Close
+                  </button>
+                </div>
+                <dl class="service-request-details-list" id="service-request-details-list"></dl>
+                <div class="request-status-editor" id="request-status-editor">
+                  <label for="service-request-detail-status">Update status</label>
+                  <select id="service-request-detail-status">
+                    <option value="Submitted">Submitted</option>
+                    <option value="In Review">In Review</option>
+                    <option value="Approved">Approved</option>
+                    <option value="In Progress">In Progress</option>
+                    <option value="Fulfilled">Fulfilled</option>
+                    <option value="Rejected">Rejected</option>
+                  </select>
+                </div>
+                <div class="dialog-actions">
+                  <button class="secondary-button" id="service-request-status-save" type="button">
+                    Save Status
+                  </button>
+                </div>
+              </div>
+            </dialog>
+          </section>
+
+          <section
+            class="module-section"
+            id="module-assets"
+            data-module-section="assets"
+            aria-labelledby="assets-heading"
+            hidden
+          >
+            <div class="ticket-module-heading asset-module-heading">
+              <div>
+                <h2 id="assets-heading">Asset Management</h2>
+                <p>Track demo hardware and software, assignments, and warranty coverage.</p>
+              </div>
+              <button class="button" id="new-asset-button" type="button">Add Asset</button>
+            </div>
+
+            <p class="asset-feedback" id="asset-feedback" role="status" aria-live="polite" hidden></p>
+
+            <form class="asset-filters" id="asset-filters" role="search">
+              <div>
+                <label for="asset-search">Search assets</label>
+                <input
+                  id="asset-search"
+                  name="query"
+                  type="search"
+                  placeholder="Search ID, name, serial number, or assignee"
+                  autocomplete="off"
+                >
+              </div>
+              <div>
+                <label for="asset-status-filter">Filter by status</label>
+                <select id="asset-status-filter" name="status">
+                  <option value="">All statuses</option>
+                  <option value="In Use">In Use</option>
+                  <option value="In Stock">In Stock</option>
+                  <option value="Under Maintenance">Under Maintenance</option>
+                  <option value="Retired">Retired</option>
+                </select>
+              </div>
+            </form>
+
+            <p class="asset-results-summary" id="asset-results-summary" aria-live="polite"></p>
+
+            <div class="table-responsive">
+              <table class="asset-table">
+                <caption class="visually-hidden">Managed IT assets</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Asset ID</th>
+                    <th scope="col">Asset Name</th>
+                    <th scope="col">Type</th>
+                    <th scope="col">Serial Number</th>
+                    <th scope="col">Assigned To</th>
+                    <th scope="col">Status</th>
+                    <th scope="col">Purchase Date</th>
+                    <th scope="col">Warranty End / Coverage</th>
+                    <th scope="col"><span class="visually-hidden">Asset actions</span></th>
+                  </tr>
+                </thead>
+                <tbody id="asset-table-body"></tbody>
+              </table>
+            </div>
+
+            <dialog class="modal ticket-dialog" id="asset-form-dialog" aria-labelledby="asset-form-heading">
+              <form class="ticket-form asset-form" id="asset-form" novalidate>
+                <div class="dialog-heading">
+                  <div>
+                    <h3 id="asset-form-heading">Add Asset</h3>
+                    <p>Enter the asset details. Asset IDs must be unique.</p>
+                  </div>
+                  <button class="icon-button" id="asset-form-close" type="button" aria-label="Close asset form">
+                    Close
+                  </button>
+                </div>
+
+                <div class="form-error-message" id="asset-form-error" role="alert" hidden></div>
+                <input id="asset-record-id" name="originalAssetId" type="hidden">
+
+                <div class="asset-form-grid">
+                  <div class="form-field">
+                    <label for="asset-id">Asset ID</label>
+                    <input id="asset-id" name="assetId" type="text" maxlength="30" autocomplete="off" required>
+                  </div>
+                  <div class="form-field">
+                    <label for="asset-name">Asset name</label>
+                    <input id="asset-name" name="assetName" type="text" maxlength="100" required>
+                  </div>
+                  <div class="form-field">
+                    <label for="asset-type">Asset type</label>
+                    <select id="asset-type" name="assetType" required>
+                      <option value="Hardware">Hardware</option>
+                      <option value="Software">Software</option>
+                    </select>
+                  </div>
+                  <div class="form-field">
+                    <label for="asset-serial-number">Serial number</label>
+                    <input id="asset-serial-number" name="serialNumber" type="text" maxlength="80" required>
+                  </div>
+                  <div class="form-field">
+                    <label for="asset-assignee-type">Assigned client or employee</label>
+                    <select id="asset-assignee-type" name="assignedToType" required>
+                      <option value="Client">Client</option>
+                      <option value="Employee">Employee</option>
+                    </select>
+                  </div>
+                  <div class="form-field">
+                    <label for="asset-assignee">Assignee</label>
+                    <select id="asset-assignee" name="assignedToId" required>
+                      <option value="">Select a client</option>
+                    </select>
+                  </div>
+                  <div class="form-field">
+                    <label for="asset-status">Status</label>
+                    <select id="asset-status" name="status" required>
+                      <option value="In Use">In Use</option>
+                      <option value="In Stock">In Stock</option>
+                      <option value="Under Maintenance">Under Maintenance</option>
+                      <option value="Retired">Retired</option>
+                    </select>
+                  </div>
+                  <div class="form-field">
+                    <label for="asset-purchase-date">Purchase date</label>
+                    <input id="asset-purchase-date" name="purchaseDate" type="date" required>
+                  </div>
+                  <div class="form-field">
+                    <label for="asset-warranty-end-date">Warranty end date (optional)</label>
+                    <input id="asset-warranty-end-date" name="warrantyEndDate" type="date">
+                  </div>
+                </div>
+
+                <p class="form-helper-text">Warranty indicators use a 30-day notice for upcoming expirations.</p>
+                <div class="dialog-actions">
+                  <button class="secondary-button" id="asset-form-cancel" type="button">Cancel</button>
+                  <button class="button" id="asset-form-submit" type="submit">Add Asset</button>
+                </div>
+              </form>
+            </dialog>
+          </section>
+
+          <section
+            class="module-section"
+            id="module-clients"
+            data-module-section="clients"
+            aria-labelledby="clients-heading"
+            hidden
+          >
+            <div class="ticket-module-heading client-module-heading">
+              <div>
+                <h2 id="clients-heading">Client Management</h2>
+                <p>Manage client contact details and review their service history.</p>
+              </div>
+              <button class="button" id="new-client-button" type="button">Add Client</button>
+            </div>
+
+            <p class="client-feedback" id="client-feedback" role="status" aria-live="polite" hidden></p>
+
+            <form class="client-filters" id="client-filters" role="search">
+              <div>
+                <label for="client-search">Search clients</label>
+                <input
+                  id="client-search"
+                  name="query"
+                  type="search"
+                  placeholder="Search ID, name, company, or email"
+                  autocomplete="off"
+                >
+              </div>
+              <div>
+                <label for="client-state-filter">Filter clients</label>
+                <select id="client-state-filter" name="state">
+                  <option value="active">Active clients</option>
+                  <option value="">All clients</option>
+                  <option value="archived">Archived clients</option>
+                </select>
+              </div>
+            </form>
+
+            <p class="client-results-summary" id="client-results-summary" aria-live="polite"></p>
+
+            <div class="table-responsive">
+              <table class="client-table">
+                <caption class="visually-hidden">Client contacts and service history</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Client ID</th>
+                    <th scope="col">Name</th>
+                    <th scope="col">Company</th>
+                    <th scope="col">Email</th>
+                    <th scope="col">Phone</th>
+                    <th scope="col">Service History</th>
+                    <th scope="col">State</th>
+                    <th scope="col"><span class="visually-hidden">Client actions</span></th>
+                  </tr>
+                </thead>
+                <tbody id="client-table-body"></tbody>
+              </table>
+            </div>
+
+            <dialog class="modal ticket-dialog" id="client-form-dialog" aria-labelledby="client-form-heading">
+              <form class="ticket-form client-form" id="client-form" novalidate>
+                <div class="dialog-heading">
+                  <div>
+                    <h3 id="client-form-heading">Add Client</h3>
+                    <p>Client IDs are generated automatically and remain stable when edited.</p>
+                  </div>
+                  <button class="icon-button" id="client-form-close" type="button" aria-label="Close client form">
+                    Close
+                  </button>
+                </div>
+
+                <div class="form-error-message" id="client-form-error" role="alert" hidden></div>
+                <input id="client-record-id" name="originalClientId" type="hidden">
+
+                <div class="client-form-grid">
+                  <div class="form-field">
+                    <label for="client-id">Client ID</label>
+                    <input id="client-id" name="id" type="text" readonly>
+                  </div>
+                  <div class="form-field">
+                    <label for="client-name">Client name</label>
+                    <input id="client-name" name="name" type="text" maxlength="100" required>
+                  </div>
+                  <div class="form-field">
+                    <label for="client-company">Company</label>
+                    <input id="client-company" name="company" type="text" maxlength="100" required>
+                  </div>
+                  <div class="form-field">
+                    <label for="client-email">Email</label>
+                    <input id="client-email" name="email" type="email" maxlength="254" required>
+                  </div>
+                  <div class="form-field">
+                    <label for="client-phone">Phone</label>
+                    <input id="client-phone" name="phone" type="tel" maxlength="30" required>
+                  </div>
+                  <div class="form-field form-field--wide">
+                    <label for="client-address">Address</label>
+                    <textarea id="client-address" name="address" rows="3" maxlength="250" required></textarea>
+                  </div>
+                </div>
+
+                <div class="dialog-actions">
+                  <button class="secondary-button" id="client-form-cancel" type="button">Cancel</button>
+                  <button class="button" id="client-form-submit" type="submit">Add Client</button>
+                </div>
+              </form>
+            </dialog>
+
+            <dialog class="modal client-details-dialog" id="client-details-dialog" aria-labelledby="client-details-heading">
+              <div>
+                <div class="dialog-heading">
+                  <div>
+                    <h3 id="client-details-heading">Client Details</h3>
+                    <p id="client-details-id"></p>
+                  </div>
+                  <button class="icon-button" id="client-details-close" type="button" aria-label="Close client details">
+                    Close
+                  </button>
+                </div>
+                <dl class="client-details-list" id="client-details-list"></dl>
+                <section class="client-history-section" aria-labelledby="client-history-heading">
+                  <h4 id="client-history-heading">Service History</h4>
+                  <div class="table-responsive">
+                    <table class="client-history-table">
+                      <caption class="visually-hidden">Tickets and service requests for this client</caption>
+                      <thead>
+                        <tr>
+                          <th scope="col">Type</th>
+                          <th scope="col">Record</th>
+                          <th scope="col">Details</th>
+                          <th scope="col">Status</th>
+                          <th scope="col">Date</th>
+                        </tr>
+                      </thead>
+                      <tbody id="client-history-table-body"></tbody>
+                    </table>
+                  </div>
+                </section>
+                <div class="dialog-actions">
+                  <button class="secondary-button" id="client-details-edit" type="button">Edit Client</button>
+                </div>
+              </div>
+            </dialog>
+          </section>
+
+          <section
+            class="module-section"
+            id="module-knowledge"
+            data-module-section="knowledge"
+            aria-labelledby="knowledge-heading"
+            hidden
+          >
+            <div class="service-module-heading knowledge-module-heading">
+              <div>
+                <h2 id="knowledge-heading">Knowledge Base</h2>
+                <p>Browse practical, fictional IT help articles and frequently asked questions.</p>
+              </div>
+            </div>
+
+            <form class="knowledge-filters" id="knowledge-filters" role="search">
+              <div>
+                <label for="knowledge-search">Search articles</label>
+                <input
+                  id="knowledge-search"
+                  name="query"
+                  type="search"
+                  placeholder="Search article titles or content"
+                  autocomplete="off"
+                >
+              </div>
+              <div>
+                <label for="knowledge-category-filter">Filter by category</label>
+                <select id="knowledge-category-filter" name="category">
+                  <option value="">All categories</option>
+                </select>
+              </div>
+            </form>
+
+            <p class="knowledge-results-summary" id="knowledge-results-summary" aria-live="polite"></p>
+            <div class="knowledge-article-grid" id="knowledge-article-grid"></div>
+
+            <dialog
+              class="modal knowledge-details-dialog"
+              id="knowledge-details-dialog"
+              aria-labelledby="knowledge-details-heading"
+            >
+              <div>
+                <div class="dialog-heading">
+                  <div>
+                    <p class="knowledge-article-category" id="knowledge-details-category"></p>
+                    <h3 id="knowledge-details-heading">Article Details</h3>
+                    <p id="knowledge-details-meta"></p>
+                  </div>
+                  <button
+                    class="icon-button"
+                    id="knowledge-details-close"
+                    type="button"
+                    aria-label="Close article details"
+                  >
+                    Close
+                  </button>
+                </div>
+                <div class="knowledge-article-content" id="knowledge-article-content"></div>
+              </div>
+            </dialog>
+          </section>
+
+          <section
+            class="module-section"
+            id="module-reports"
+            data-module-section="reports"
+            aria-labelledby="reports-heading"
+            hidden
+          >
+            <div class="reports-heading-row">
+              <div>
+                <h2 id="reports-heading">Reports &amp; Analytics</h2>
+                <p>Explore ticket trends calculated from the shared ticket records.</p>
+              </div>
+              <button class="button" id="export-ticket-report-button" type="button">
+                Export ticket CSV
+              </button>
+            </div>
+
+            <p class="report-feedback" id="report-feedback" role="status" aria-live="polite" hidden></p>
+
+            <form class="report-filters" id="report-filters">
+              <div class="report-filter-field">
+                <label for="report-start-date">Created from</label>
+                <input id="report-start-date" name="startDate" type="date">
+              </div>
+              <div class="report-filter-field">
+                <label for="report-end-date">Created through</label>
+                <input id="report-end-date" name="endDate" type="date">
+              </div>
+              <div class="report-filter-actions">
+                <button class="button" type="submit">Apply date range</button>
+                <button class="secondary-button" id="reset-report-filters" type="button">Clear dates</button>
+              </div>
+              <p class="report-filter-summary" id="report-filter-summary" aria-live="polite"></p>
+            </form>
+
+            <section aria-label="Ticket report summary">
+              <div class="report-statistics">
+                <article class="stat-card stat-card--total">
+                  <h3>Total Tickets</h3>
+                  <p class="stat-value" id="report-total-tickets">0</p>
+                </article>
+                <article class="stat-card stat-card--resolved">
+                  <h3>Resolved or Closed</h3>
+                  <p class="stat-value" id="report-resolved-tickets">0</p>
+                </article>
+                <article class="stat-card stat-card--open">
+                  <h3>Unresolved</h3>
+                  <p class="stat-value" id="report-unresolved-tickets">0</p>
+                </article>
+                <article class="stat-card stat-card--progress">
+                  <h3>Average Resolution Time</h3>
+                  <p class="stat-value" id="report-average-resolution">—</p>
+                  <p class="report-stat-note" id="report-resolution-sample">No valid resolution dates</p>
+                </article>
+                <article class="stat-card stat-card--rate">
+                  <h3>Resolution Rate</h3>
+                  <p class="stat-value" id="report-stat-resolution-rate">0%</p>
+                </article>
+                <article class="stat-card stat-card--requests">
+                  <h3>Pending Requests</h3>
+                  <p class="stat-value" id="report-stat-pending-requests">0</p>
+                </article>
+              </div>
+            </section>
+
+            <div class="report-panels">
+              <section class="report-panel" aria-labelledby="report-status-heading">
+                <div class="report-panel-heading">
+                  <h3 id="report-status-heading">Tickets by Status</h3>
+                  <p>Counts for the selected date range.</p>
+                </div>
+                <div class="report-distribution" id="report-status-distribution" aria-live="polite"></div>
+              </section>
+
+              <section class="report-panel" aria-labelledby="report-priority-heading">
+                <div class="report-panel-heading">
+                  <h3 id="report-priority-heading">Tickets by Priority</h3>
+                  <p>Counts for the selected date range.</p>
+                </div>
+                <div class="report-distribution" id="report-priority-distribution" aria-live="polite"></div>
+              </section>
+
+              <section class="report-panel" aria-labelledby="report-category-heading">
+                <div class="report-panel-heading">
+                  <h3 id="report-category-heading">Tickets by Category</h3>
+                  <p>Categories are selected when tickets are created or edited.</p>
+                </div>
+                <div class="report-distribution" id="report-category-distribution" aria-live="polite"></div>
+              </section>
+
+              <section class="report-panel report-satisfaction" aria-labelledby="report-satisfaction-heading">
+                <div class="report-panel-heading">
+                  <h3 id="report-satisfaction-heading">Client Satisfaction Summary</h3>
+                  <p class="report-demo-notice">
+                    Fictional sample only; not real client feedback and not affected by the ticket date filter.
+                  </p>
+                </div>
+                <p class="report-satisfaction-score">
+                  <strong id="report-average-rating">—</strong>
+                  <span id="report-rating-response-count">0 demo ratings</span>
+                </p>
+                <div class="report-distribution" id="report-rating-distribution" aria-live="polite"></div>
+              </section>
+            </div>
+          </section>
+
+          <section
+            class="module-section"
+            id="module-account"
+            data-module-section="account"
+            aria-labelledby="account-heading"
+            hidden
+          >
+            <div class="account-heading">
+              <h2 id="account-heading">Demo Account</h2>
+              <p>Sign in to preview role-specific navigation and actions.</p>
+            </div>
+
+            <p class="auth-security-notice" role="note">
+              This is a front-end demonstration, not real authentication. Never enter a real password.
+              Passwords are checked only for form validation and are immediately discarded. Roles can be
+              bypassed, and all demo roles share fictional records because there is no backend.
+            </p>
+            <section class="role-guide" aria-labelledby="role-guide-heading">
+              <h3 id="role-guide-heading">What each demo role can preview</h3>
+              <ul class="role-guide-list">
+                <li><strong>Guest:</strong> dashboard, service catalog, and knowledge base.</li>
+                <li><strong>Admin:</strong> all modules, including client management and reports.</li>
+                <li><strong>Technician:</strong> manage tickets, request statuses, and assets; no client administration or reports.</li>
+                <li><strong>Client:</strong> create/view tickets and requests linked to the demo client; no editing, deletion, or status changes.</li>
+              </ul>
+            </section>
+            <p class="auth-feedback" id="auth-feedback" role="status" aria-live="polite" hidden></p>
+
+            <section class="account-session-panel" id="account-session-panel" aria-labelledby="account-session-heading" hidden>
+              <h3 id="account-session-heading">Current demo session</h3>
+              <p id="account-session-summary"></p>
+              <p class="account-session-storage" id="account-session-storage"></p>
+              <button class="secondary-button" id="account-logout-button" type="button">Log out</button>
+            </section>
+
+            <div class="account-auth-panels" id="account-auth-panels">
+              <section class="account-panel" aria-labelledby="login-heading">
+                <h3 id="login-heading">Login to a demo account</h3>
+                <p>Choose a listed email. Any password with at least 8 characters is accepted and discarded.</p>
+                <form class="account-form" id="login-form" novalidate>
+                  <div class="form-field">
+                    <label for="login-email">Demo email</label>
+                    <input id="login-email" name="email" type="email" autocomplete="off" required>
+                  </div>
+                  <div class="form-field">
+                    <label for="login-password">Temporary demo password</label>
+                    <input
+                      id="login-password"
+                      name="password"
+                      type="password"
+                      autocomplete="off"
+                      minlength="8"
+                      required
+                    >
+                  </div>
+                  <p class="form-error-message" id="login-error" role="alert" hidden></p>
+                  <button class="button" type="submit">Sign in</button>
+                </form>
+
+                <div class="demo-account-list" aria-label="One-click demo accounts">
+                  <h4>Or use a one-click demo account</h4>
+                  <article class="demo-account-card">
+                    <div>
+                      <strong>Admin</strong>
+                      <span>admin@itservicepro.example</span>
+                    </div>
+                    <button class="secondary-button" type="button" data-demo-role="Admin">Use Admin</button>
+                  </article>
+                  <article class="demo-account-card">
+                    <div>
+                      <strong>Technician</strong>
+                      <span>technician@itservicepro.example</span>
+                    </div>
+                    <button class="secondary-button" type="button" data-demo-role="Technician">Use Technician</button>
+                  </article>
+                  <article class="demo-account-card">
+                    <div>
+                      <strong>Client</strong>
+                      <span>client@itservicepro.example</span>
+                    </div>
+                    <button class="secondary-button" type="button" data-demo-role="Client">Use Client</button>
+                  </article>
+                </div>
+              </section>
+
+              <section class="account-panel" aria-labelledby="register-heading">
+                <h3 id="register-heading">Register a temporary demo profile</h3>
+                <p>This profile exists only for this tab session. Its password and email are not saved.</p>
+                <form class="account-form" id="registration-form" novalidate>
+                  <div class="form-field">
+                    <label for="register-name">Display name</label>
+                    <input id="register-name" name="name" type="text" maxlength="80" autocomplete="name" required>
+                  </div>
+                  <div class="form-field">
+                    <label for="register-email">Email (validation only)</label>
+                    <input id="register-email" name="email" type="email" maxlength="254" autocomplete="off" required>
+                  </div>
+                  <div class="form-field">
+                    <label for="register-role">Demo role</label>
+                    <select id="register-role" name="role" required>
+                      <option value="">Choose a role</option>
+                      <option value="Technician">Technician</option>
+                      <option value="Client">Client</option>
+                    </select>
+                  </div>
+                  <div class="form-field">
+                    <label for="register-password">Temporary demo password</label>
+                    <input
+                      id="register-password"
+                      name="password"
+                      type="password"
+                      autocomplete="off"
+                      minlength="8"
+                      required
+                    >
+                  </div>
+                  <div class="form-field">
+                    <label for="register-password-confirm">Confirm temporary password</label>
+                    <input
+                      id="register-password-confirm"
+                      name="passwordConfirm"
+                      type="password"
+                      autocomplete="off"
+                      minlength="8"
+                      required
+                    >
+                  </div>
+                  <p class="form-error-message" id="registration-error" role="alert" hidden></p>
+                  <button class="button" type="submit">Register &amp; enter demo</button>
+                </form>
+              </section>
+            </div>
+          </section>
+        </main>
+      </div>
+    </div>
+  </body>
+</html>
