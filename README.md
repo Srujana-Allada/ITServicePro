@@ -104,3 +104,17 @@ This project provides practical experience with:
 ## License
 
 No license has been specified yet. Add a license if you intend to publish the project under specific reuse terms.
+## Internship Task Details
+
+- **Task Name:** IT Services Portal
+- **Task ID:** WD-SW-002
+- **Student Code:** DAS-SW-002
+- **Company:** Data Alcott Systems
+
+**Task Link:** https://www.freeinternships.in/blog/
+
+## Project Links
+
+- **GitHub Repository:** https://github.com/Srujana-Allada/ITServicePro
+- **Live Website:** https://srujana-allada.github.io/ITServicePro/
+- **YouTube Demo Video:** https://youtu.be/9W6d7w_TUP8
